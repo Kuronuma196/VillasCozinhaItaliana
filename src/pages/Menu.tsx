@@ -17,312 +17,529 @@ const Menu = () => {
   const { addToCart } = useCart()
   const [selectedCategory, setSelectedCategory] = useState('todos')
 
-  const menuItems: MenuItem[] = [
-    // Massas
-    {
-      id: '1',
-      name: 'Spaghetti Aglio e Olio',
-      description: 'Espaguete com alho, azeite e pimenta',
-      price: 24.90,
-      category: 'massas',
-      image: 'https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=800'
-    },
-      {
-        id: '9',
-        category: 'massas',
-    name: "Espaguete à Bolonhesa",
-    description:
-      "espaguete, molho de tomate, carne moída, cebola, alho, azeite, ervas italianas, parmesão.",
-    price: 45.00,
-    image: "espaguete.jpeg",
+ const menuItems: MenuItem[] = [
+  // 🍝 MASSAS
+  {
+    id: '1',
+    category: 'massas',
+    name: 'Spaghetti Alho e Óleo',
+    description: 'Espaguete salteado com azeite extravirgem, alho dourado e leve toque de pimenta calabresa.',
+    price: 42.90,
+    image: 'https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=800'
+  },
+  {
+    id: '2',
+    category: 'massas',
+    name: 'Penne Arrabbiata',
+    description: 'Penne envolto em molho de tomate picante com alho e pimenta calabresa, finalizado com parmesão.',
+    price: 44.90,
+    image: 'https://images.pexels.com/photos/1438672/pexels-photo-1438672.jpeg?auto=compress&cs=tinysrgb&w=800'
+  },
+  {
+    id: '3',
+    category: 'massas',
+    name: 'Fettuccine Alfredo',
+    description: 'Massa fresca ao molho Alfredo, preparado com creme de leite, manteiga e parmesão.',
+    price: 47.90,
+    image: 'https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=800'
+  },
+  {
+    id: '9',
+    category: 'massas',
+    name: 'Espaguete à Bolonhesa',
+    description: 'Espaguete com molho de carne moída, tomate, cebola, alho e ervas italianas, coberto com parmesão.',
+    price: 49.90,
+    image: 'espaguete.jpeg'
   },
   {
     id: '10',
     category: 'massas',
-    name: "Nhoque ao Sugo",
-    description:
-      "nhoque de batata, molho de tomate, cebola, alho, azeite, manjericão fresco, parmesão.",
-    price: 52.00,
-    image: "nhoque.jpeg",
+    name: 'Nhoque ao Sugo',
+    description: 'Nhoque artesanal de batata servido com molho sugo, manjericão e parmesão fresco.',
+    price: 52.90,
+    image: 'nhoque.jpeg'
   },
   {
     id: '11',
     category: 'massas',
-    name: "Ravioli de Ricota e Espinafre",
-    description:
-      "massa fresca, recheio de ricota e espinafre, molho de tomate ou manteiga e sálvia, parmesão.",
-    price: 42.00,
-    image: "ravioli.jpeg",
+    name: 'Ravioli de Ricota e Espinafre',
+    description: 'Massa recheada com ricota e espinafre, servida com molho de tomate artesanal.',
+    price: 49.90,
+    image: 'ravioli.jpeg'
   },
   {
     id: '12',
     category: 'massas',
-    name: "Massa ao Pesto",
-    description:
-      "massa fresca, molho pesto (manjericão, azeite, alho, nozes ou pinoli, parmesão).",
-    price: 40.00,
-    image: "massa ao pesto.jpeg",
+    name: 'Massa ao Pesto',
+    description: 'Massa fresca com molho pesto de manjericão, azeite, alho e parmesão.',
+    price: 46.90,
+    image: 'massa ao pesto.jpeg'
   },
   {
-    id: '13', category: 'massas',
-    name: "Lasanha à Bolonhesa",
-    description:
-      "massa de lasanha, molho de tomate, carne moída, molho branco, queijo mussarela, parmesão gratinado.",
-    price: 40.00,
-    image: "lasanha.jpeg",
+    id: '13',
+    category: 'massas',
+    name: 'Lasanha à Bolonhesa',
+    description: 'Lasanha tradicional com carne moída, molho branco, queijo mussarela e parmesão gratinado.',
+    price: 51.90,
+    image: 'lasanha.jpeg'
   },
-  {
-    id: '14',
-    category: 'pizzas',
-    name: "Pizza Margherita",
-    description:
-      "molho de tomate, mussarela de búfala, tomate fresco, manjericão, azeite de oliva.",
-    price: 42.00,
-    image: "margherita.jpeg",
-  },
-  {
-    id: '15',
-    category: 'pizzas',
-    name: "Pizza Marinara",
-    description: "molho de tomate, alho, orégano, azeite de oliva.",
-    price: 42.00,
-    image: "marinara.jpeg",
-  },
-  {
-    id: '16',
-    category: 'pizzas',
-    name: "Pizza Quattro Formaggi",
-    description: "molho de tomate, mussarela, gorgonzola, parmesão, provolone.",
-    price: 42.00,
-    image: "quatro formaggi.jpeg",
-  },
-    {
-      id: '2',
-      name: 'Penne Arrabbiata',
-      description: 'Penne com molho de tomate picante',
-      price: 26.90,
-      category: 'massas',
-      image: 'https://images.pexels.com/photos/1438672/pexels-photo-1438672.jpeg?auto=compress&cs=tinysrgb&w=800'
-    },
-    {
-      id: '3',
-      name: 'Fettuccine Alfredo',
-      description: 'Fettuccine com molho branco cremoso',
-      price: 28.90,
-      category: 'massas',
-      image: 'https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=800'
-    },
 
-    // Pizzas
-    {
-      id: '4',
-      name: 'Pizza Margherita',
-      description: 'Molho de tomate, mussarela e manjericão',
-      price: 32.90,
-      category: 'pizzas',
-      image: 'https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg?auto=compress&cs=tinysrgb&w=800'
-    },
-    {
-      id: '5',
-      name: 'Pizza Pepperoni',
-      description: 'Molho de tomate, mussarela e pepperoni',
-      price: 36.90,
-      category: 'pizzas',
-      image: 'https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg?auto=compress&cs=tinysrgb&w=800'
-    },
+  // 🍕 PIZZAS SALGADAS (Broto, Média, Grande, Família)
+  {
+    id: '14-b',
+    category: 'pizzas',
+    name: 'Pizza Margherita (Broto)',
+    description: 'Molho de tomate artesanal, mussarela de búfala, manjericão fresco e azeite de oliva.',
+    price: 45.00,
+    image: 'margherita.jpeg'
+  },
+  {
+    id: '14-m',
+    category: 'pizzas',
+    name: 'Pizza Margherita (Média)',
+    description: 'Molho de tomate artesanal, mussarela de búfala, manjericão fresco e azeite de oliva.',
+    price: 65.00,
+    image: 'margherita.jpeg'
+  },
+  {
+    id: '14-g',
+    category: 'pizzas',
+    name: 'Pizza Margherita (Grande)',
+    description: 'Molho de tomate artesanal, mussarela de búfala, manjericão fresco e azeite de oliva.',
+    price: 80.00,
+    image: 'margherita.jpeg'
+  },
+  {
+    id: '14-f',
+    category: 'pizzas',
+    name: 'Pizza Margherita (Família)',
+    description: 'Molho de tomate artesanal, mussarela de búfala, manjericão fresco e azeite de oliva.',
+    price: 95.00,
+    image: 'margherita.jpeg'
+  },
+  {
+    id: '15-b',
+    category: 'pizzas',
+    name: 'Pizza Marinara (Broto)',
+    description: 'Molho de tomate italiano, alho, orégano e azeite extravirgem.',
+    price: 42.00,
+    image: 'marinara.jpeg'
+  },
+  {
+    id: '15-m',
+    category: 'pizzas',
+    name: 'Pizza Marinara (Média)',
+    description: 'Molho de tomate italiano, alho, orégano e azeite extravirgem.',
+    price: 62.00,
+    image: 'marinara.jpeg'
+  },
+  {
+    id: '15-g',
+    category: 'pizzas',
+    name: 'Pizza Marinara (Grande)',
+    description: 'Molho de tomate italiano, alho, orégano e azeite extravirgem.',
+    price: 75.00,
+    image: 'marinara.jpeg'
+  },
+  {
+    id: '15-f',
+    category: 'pizzas',
+    name: 'Pizza Marinara (Família)',
+    description: 'Molho de tomate italiano, alho, orégano e azeite extravirgem.',
+    price: 88.00,
+    image: 'marinara.jpeg'
+  },
+  {
+    id: '16-b',
+    category: 'pizzas',
+    name: 'Pizza Quatro Queijos (Broto)',
+    description: 'Molho de tomate, mussarela, gorgonzola, parmesão e provolone.',
+    price: 49.00,
+    image: 'quatro formaggi.jpeg'
+  },
+  {
+    id: '16-m',
+    category: 'pizzas',
+    name: 'Pizza Quatro Queijos (Média)',
+    description: 'Molho de tomate, mussarela, gorgonzola, parmesão e provolone.',
+    price: 69.00,
+    image: 'quatro formaggi.jpeg'
+  },
+  {
+    id: '16-g',
+    category: 'pizzas',
+    name: 'Pizza Quatro Queijos (Grande)',
+    description: 'Molho de tomate, mussarela, gorgonzola, parmesão e provolone.',
+    price: 84.00,
+    image: 'quatro formaggi.jpeg'
+  },
+  {
+    id: '16-f',
+    category: 'pizzas',
+    name: 'Pizza Quatro Queijos (Família)',
+    description: 'Molho de tomate, mussarela, gorgonzola, parmesão e provolone.',
+    price: 99.00,
+    image: 'quatro formaggi.jpeg'
+  },
+  {
+    id: '5-b',
+    category: 'pizzas',
+    name: 'Pizza Pepperoni (Broto)',
+    description: 'Molho de tomate artesanal, mussarela e fatias generosas de pepperoni.',
+    price: 47.00,
+    image: 'https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg?auto=compress&cs=tinysrgb&w=800'
+  },
+  {
+    id: '5-m',
+    category: 'pizzas',
+    name: 'Pizza Pepperoni (Média)',
+    description: 'Molho de tomate artesanal, mussarela e fatias generosas de pepperoni.',
+    price: 67.00,
+    image: 'https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg?auto=compress&cs=tinysrgb&w=800'
+  },
+  {
+    id: '5-g',
+    category: 'pizzas',
+    name: 'Pizza Pepperoni (Grande)',
+    description: 'Molho de tomate artesanal, mussarela e fatias generosas de pepperoni.',
+    price: 82.00,
+    image: 'https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg?auto=compress&cs=tinysrgb&w=800'
+  },
+  {
+    id: '5-f',
+    category: 'pizzas',
+    name: 'Pizza Pepperoni (Família)',
+    description: 'Molho de tomate artesanal, mussarela e fatias generosas de pepperoni.',
+    price: 95.00,
+    image: 'https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg?auto=compress&cs=tinysrgb&w=800'
+  },
 
-    // Principais
-    {
-      id: '6',
-      name: 'Frango Parmegiana',
-      description: 'Filé de frango empanado com molho e queijo',
-      price: 34.90,
-      category: 'principais',
-      image: 'https://images.pexels.com/photos/106343/pexels-photo-106343.jpeg?auto=compress&cs=tinysrgb&w=800'
-    },
+  // 🍗 PRINCIPAIS
+  {
+    id: '6',
+    category: 'principais',
+    name: 'Frango à Parmegiana',
+    description: 'Filé de frango empanado, coberto com molho de tomate e queijo derretido, acompanhado de arroz e batatas fritas.',
+    price: 59.90,
+    image: 'https://images.pexels.com/photos/106343/pexels-photo-106343.jpeg?auto=compress&cs=tinysrgb&w=800'
+  },
 
-      {id: '17', category: 'principais',
-    name: "Tiramisù",
-    description:
-      "camadas de biscoito champanhe embebido em café, creme de mascarpone e finalizado com cacau em pó.",
-    price: 15.00,
-    image: "tiramisu.jpeg",
+  // 🍰 SOBREMESAS
+  {
+    id: '17',
+    category: 'principais',
+    name: 'Tiramisù',
+    description: 'Clássica sobremesa italiana com camadas de biscoito embebido em café e creme de mascarpone, finalizada com cacau.',
+    price: 24.90,
+    image: 'tiramisu.jpeg'
   },
   {
     id: '18',
     category: 'principais',
-    name: "Panna Cotta",
-    description:
-      "creme de leite fresco e baunilha, textura delicada, servido com calda de frutas vermelhas.",
-    price: 17.00,
-    image: "panna cotta.jpeg",
+    name: 'Panna Cotta',
+    description: 'Sobremesa leve de creme de leite e baunilha, servida com calda de frutas vermelhas.',
+    price: 22.90,
+    image: 'panna cotta.jpeg'
   },
   {
     id: '19',
     category: 'principais',
-    name: "Cannoli Siciliano",
-    description:
-      "massa crocante frita recheada com ricota doce, raspas de laranja e gotas de chocolate.",
-    price: 6.00,
-    image: "cannoli siciliano.jpeg",
+    name: 'Cannoli Siciliano',
+    description: 'Massa crocante frita recheada com ricota doce, raspas de laranja e gotas de chocolate.',
+    price: 19.90,
+    image: 'cannoli siciliano.jpeg'
   },
   {
     id: '20',
-    category: 'sobremesas',
-    name: "Gelato Italiano por 250 gramas",
-    description:
-      "sorvete artesanal, cremoso e leve, feito com leite, creme de leite e ingredientes naturais. Sabores: Pistache, Chocolate, Baunilha, Morango, Limão Siciliano, Avelã, Café, Doce de Leite, Frutas Vermelhas, Coco.",
-    price:   14.50,
-    image: "gelato italiano.jpeg",
+    category: 'principais',
+    name: 'Gelato Italiano (250g)',
+    description: 'Sorvete artesanal leve e cremoso. Sabores: pistache, chocolate, baunilha, morango, limão siciliano, avelã, café e frutas vermelhas.',
+    price: 17.90,
+    image: 'gelato italiano.jpeg'
   },
-    // Bebidas
-    {
-      id: '7',
-      name: 'Refrigerante Lata',
-      description: 'Coca-Cola, Guaraná ou Fanta de 350ml',
-      price: 5.90,
-      category: 'bebidas',
-      image: 'https://images.pexels.com/photos/50593/coca-cola-cold-drink-soft-drink-coke-50593.jpeg?auto=compress&cs=tinysrgb&w=800'
-    },
-    {
-      id: '57',
-      name: 'Refrigerante Garrafa',
-      description: 'Coca-Cola, Guaraná ou Fanta de 2L',
-      price: 20.00,
-      category: 'bebidas',
-      image: 'refri.jpg'
-    },
-    {
-      id: '98',
-      name: 'Taça de Vinho Natural',
-      description: 'Vinho Tinto, Vinho Rosé e Vinho Branco de 500ml',
-      price: 27.90,
-      category: 'bebidas',
-      image: 'uva.jpg'
-    },
-    {
-      id: '52',
-      name: 'Garrafa de Vinho',
-      description: 'Vinho Tinto, Vinho Rosé e Vinho Branco de 2L',
-      price: 86.90,
-      category: 'bebidas',
-      image: 'vinhozin.jpg'
-    },
-  
-     {id: '21', category: 'bebidas',
-    name: "Suco de Laranja de 1L",
-    description: "feito com laranjas frescas, naturalmente doce.",
-    price: 20.00  ,
-    image: "laran.jpg",
+
+  // 🥤 BEBIDAS
+  {
+    id: '7',
+    category: 'bebidas',
+    name: 'Refrigerante Lata (350ml)',
+    description: 'Coca-Cola, Guaraná ou Fanta.',
+    price: 7.90,
+    image: 'https://images.pexels.com/photos/50593/coca-cola-cold-drink-soft-drink-coke-50593.jpeg?auto=compress&cs=tinysrgb&w=800'
   },
-  {id: '30', category: 'bebidas',
-    name: "Suco de Laranja de 300ml",
-    description: "feito com laranjas frescas, naturalmente doce.",
-    price: 9.00  ,
-    image: "suco de laranja.jpeg",
+  {
+    id: '57',
+    category: 'bebidas',
+    name: 'Refrigerante Garrafa (2L)',
+    description: 'Coca-Cola, Guaraná ou Fanta.',
+    price: 19.90,
+    image: 'refri.jpg'
+  },
+  {
+    id: '98',
+    category: 'bebidas',
+    name: 'Taça de Vinho (500ml)',
+    description: 'Vinho tinto, rosé ou branco.',
+    price: 32.90,
+    image: 'uva.jpg'
+  },
+  {
+    id: '52',
+    category: 'bebidas',
+    name: 'Garrafa de Vinho (2L)',
+    description: 'Vinho tinto, rosé ou branco de produção natural.',
+    price: 89.90,
+    image: 'vinhozin.jpg'
+  },
+
+  // Itens de bebida que faltavam (com volumes diferentes)
+  {
+    id: 'b-su-uva-300',
+    category: 'bebidas',
+    name: 'Suco de Uva (300ml)',
+    description: 'Suco natural de uva — polpa fresca sem adição artificial.',
+    price: 10.00,
+    image: 'Suco de uva.jpg'
+  },
+  {
+    id: 'b-su-uva-1l',
+    category: 'bebidas',
+    name: 'Suco de Uva (1L)',
+    description: 'Suco natural de uva — 1 litro, sabor intenso de fruta pura.',
+    price: 28.00,
+    image: 'jarra uva.jpg'
+  },
+  {
+    id: '21',
+    category: 'bebidas',
+    name: 'Suco de Laranja (1L)',
+    description: 'Feito com laranjas frescas, naturalmente doce.',
+    price: 19.90,
+    image: 'laran.jpg'
+  },
+  {
+    id: '30',
+    category: 'bebidas',
+    name: 'Suco de Laranja (300ml)',
+    description: 'Feito com laranjas frescas, naturalmente doce.',
+    price: 9.90,
+    image: 'suco de laranja.jpeg'
   },
   {
     id: '22',
     category: 'bebidas',
-    name: "Suco de Limão de 300ml",
-    description:
-      "refrescante e levemente ácido, feito com limão taiti e adoçado a gosto.",
-    price: 9.00,
-    image: "suco de limao.jpeg",
+    name: 'Suco de Limão (300ml)',
+    description: 'Refrescante e levemente ácido, adoçado a gosto.',
+    price: 9.90,
+    image: 'suco de limao.jpeg'
   },
   {
     id: '29',
     category: 'bebidas',
-    name: "Suco de Limão de 1L",
-    description:
-      "refrescante e levemente ácido, feito com limão taiti e adoçado a gosto.",
-    price: 20.00,
-    image: "limo.jpg",
+    name: 'Suco de Limão (1L)',
+    description: 'Refrescante e levemente ácido, adoçado a gosto.',
+    price: 19.90,
+    image: 'limo.jpg'
   },
   {
     id: '23',
     category: 'bebidas',
-    name: "Suco de Maracujá de 300ml",
-    description: "polpa fresca de sabor marcante adoçado a gosto.",
-    price: 9.00,
-    image: "suco de maracuja.jpeg",
+    name: 'Suco de Maracujá (300ml)',
+    description: 'Polpa fresca de sabor marcante, adoçado a gosto.',
+    price: 9.90,
+    image: 'suco de maracuja.jpeg'
   },
   {
     id: '31',
     category: 'bebidas',
-    name: "Suco de Maracujá de 1L",
-    description: "polpa fresca de sabor marcante adoçado a gosto.",
-    price: 20.00,
-    image: "maracuja.jpg",
+    name: 'Suco de Maracujá (1L)',
+    description: 'Polpa fresca de sabor marcante, adoçado a gosto.',
+    price: 19.90,
+    image: 'maracuja.jpg'
   },
   {
     id: '24',
     category: 'bebidas',
-    name: "Suco de Abacaxi com Hortelã de 300ml",
-    description:
-      "abacaxi pérola batido com folhas de hortelã, combinação tropical e aromática.",
-    price: 9.00 ,
-    image: "suco de abacaxi com hortela.jpeg",
+    name: 'Suco de Abacaxi com Hortelã (300ml)',
+    description: 'Abacaxi batido com folhas de hortelã fresca.',
+    price: 9.90,
+    image: 'suco de abacaxi com hortela.jpeg'
   },
   {
     id: '27',
     category: 'bebidas',
-    name: "Suco de Abacaxi com Hortelã de 1L",
-    description:
-      "abacaxi pérola batido com folhas de hortelã, combinação tropical e aromática.",
-    price: 20.00,
-    image: "hotabaxi.jpg",
+    name: 'Suco de Abacaxi com Hortelã (1L)',
+    description: 'Abacaxi batido com folhas de hortelã fresca.',
+    price: 19.90,
+    image: 'hotabaxi.jpg'
   },
   {
     id: '25',
     category: 'bebidas',
-    name: "Suco de  Manga de 1L",
-    description: "manga palmer madura, textura cremosa e sabor adocicado.",
-    price: 20.00,
-    image: "suco de manga.jpeg",
+    name: 'Suco de Manga (1L)',
+    description: 'Manga palmer madura e cremosa, sabor adocicado natural.',
+    price: 19.90,
+    image: 'suco de manga.jpeg'
   },
   {
     id: '26',
     category: 'bebidas',
-    name: "Suco de  Manga de 300ml",
-    description: "manga palmer madura, textura cremosa e sabor adocicado.",
-    price: 9.00,
-    image: "manga.jpg",
+    name: 'Suco de Manga (300ml)',
+    description: 'Manga palmer madura e cremosa, sabor adocicado natural.',
+    price: 9.90,
+    image: 'manga.jpg'
   },
-    {
-      id: '8',
-      name: 'Água Mineral',
-      description: 'Água mineral sem gás 500ml',
-      price: 3.90,
-      category: 'bebidas',
-      image: 'https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=800'
-    },
-     {
-      id: '48',
-      name: 'Água Mineral',
-      description: 'Água mineral sem gás 1L',
-      price: 20.90,
-      category: 'bebidas',
-      image: 'agua.jpg'
-    },
-    {
-      id: '35',
-      name: 'Água Mineral',
-      description: 'Água mineral com gás 500ml',
-      price: 3.90,
-      category: 'bebidas',
-      image: 'https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=800'
-    },
-   
-    {
-      id: '40',
-      name: 'Água Mineral',
-      description: 'Água mineral com gás 1L',
-      price: 20.90,
-      category: 'bebidas',
-      image: 'agua.jpg'
-    },
-  ]
+  {
+    id: '8',
+    category: 'bebidas',
+    name: 'Água Mineral sem gás (500ml)',
+    description: 'Água mineral pura, sem gás.',
+    price: 4.90,
+    image: 'https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=800'
+  },
+  {
+    id: '48',
+    category: 'bebidas',
+    name: 'Água Mineral sem gás (1L)',
+    description: 'Água mineral pura, sem gás.',
+    price: 7.90,
+    image: 'agua.jpg'
+  },
+  {
+    id: '35',
+    category: 'bebidas',
+    name: 'Água Mineral com gás (500ml)',
+    description: 'Água mineral gaseificada, leve e refrescante.',
+    price: 5.90,
+    image: 'https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=800'
+  },
+  {
+    id: '40',
+    category: 'bebidas',
+    name: 'Água Mineral com gás (1L)',
+    description: 'Água mineral gaseificada, leve e refrescante.',
+    price: 8.90,
+    image: 'agua.jpg'
+  },
+    // PIZZAS DOCES — variações de tamanho para sabores doces ausentes
+  {
+    id: 'p-choc-b',
+    category: 'pizzas',
+    name: 'Pizza Chocolate com Morango (Broto)',
+    description: 'Massa doce coberta com chocolate ao leite e morangos frescos fatiados.',
+    price: 38.00,
+    image: 'Pizza de chocolate com morangos.jpg'
+  },
+  {
+    id: 'p-choc-m',
+    category: 'pizzas',
+    name: 'Pizza Chocolate com Morango (Média)',
+    description: 'Massa doce coberta com chocolate ao leite e morangos frescos fatiados.',
+    price: 55.00,
+    image: 'Pizza de chocolate com morangos.jpg'
+  },
+  {
+    id: 'p-choc-g',
+    category: 'pizzas',
+    name: 'Pizza Chocolate com Morango (Grande)',
+    description: 'Massa doce coberta com chocolate ao leite e morangos frescos fatiados.',
+    price: 75.00,
+    image: 'Pizza de chocolate com morangos.jpg'
+  },
+  {
+    id: 'p-choc-f',
+    category: 'pizzas',
+    name: 'Pizza Chocolate com Morango (Família)',
+    description: 'Massa doce coberta com chocolate ao leite e morangos frescos fatiados.',
+    price: 110.00,
+    image: 'Pizza de chocolate com morangos.jpg'
+  },
+
+  {
+    id: 'p-nut-b',
+    category: 'pizzas',
+    name: 'Pizza Nutella com Banana (Broto)',
+    description: 'Massa doce recheada com Nutella cremosa e rodelas de banana caramelizadas.',
+    price: 40.00,
+    image: 'banana.jpg'
+  },
+  {
+    id: 'p-nut-m',
+    category: 'pizzas',
+    name: 'Pizza Nutella com Banana (Média)',
+    description: 'Massa doce recheada com Nutella cremosa e rodelas de banana caramelizadas.',
+    price: 58.00,
+    image: 'banana.jpg'
+  },
+  {
+    id: 'p-nut-g',
+    category: 'pizzas',
+    name: 'Pizza Nutella com Banana (Grande)',
+    description: 'Massa doce recheada com Nutella cremosa e rodelas de banana caramelizadas.',
+    price: 78.00,
+    image: 'banana.jpg'
+  },
+  {
+    id: 'p-nut-f',
+    category: 'pizzas',
+    name: 'Pizza Nutella com Banana (Família)',
+    description: 'Massa doce recheada com Nutella cremosa e rodelas de banana caramelizadas.',
+    price: 112.00,
+    image: 'banana.jpg'
+  },
+
+  {
+    id: 'p-rj-b',
+    category: 'pizzas',
+    name: 'Pizza Romeu e Julieta (Broto)',
+    description: 'Massa doce com goiabada cremosa e queijo derretido.',
+    price: 38.00,
+    image: 'pizza Romeu e Julieta.jpg'
+  },
+  {
+    id: 'p-rj-m',
+    category: 'pizzas',
+    name: 'Pizza Romeu e Julieta (Média)',
+    description: 'Massa doce com goiabada cremosa e queijo derretido.',
+    price: 55.00,
+    image: 'pizza Romeu e Julieta.jpg'
+  },
+  {
+    id: 'p-rj-g',
+    category: 'pizzas',
+    name: 'Pizza Romeu e Julieta (Grande)',
+    description: 'Massa doce com goiabada cremosa e queijo derretido.',
+    price: 75.00,
+    image: 'pizza Romeu e Julieta.jpg'
+  },
+  {
+    id: 'p-rj-f',
+    category: 'pizzas',
+    name: 'Pizza Romeu e Julieta (Família)',
+    description: 'Massa doce com goiabada cremosa e queijo derretido.',
+    price: 110.00,
+    image: 'pizza Romeu e Julieta.jpg'
+  },
+
+  // SOBREMESAS que faltavam ou que você mencionou
+  {
+    id: 's-cannoli',
+    category: 'principais',
+    name: 'Cannoli Siciliano (unidade)',
+    description: 'Massa crocante recheada com ricota doce, raspas de laranja e gotas de chocolate.',
+    price: 6.00,
+    image: 'cannoli siciliano.jpeg'
+  },
+  {
+    id: 's-panna',
+    category: 'principais',
+    name: 'Panna Cotta (porção)',
+    description: 'Creme de leite e baunilha, textura delicada, servido com calda de frutas vermelhas.',
+    price: 17.00,
+    image: 'panna cotta.jpeg'
+  }
+];
+
 
   const categories = [
     { id: 'todos', name: 'Todos' },
